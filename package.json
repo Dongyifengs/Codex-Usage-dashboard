@@ -1,0 +1,62 @@
+{
+  "name": "codex-quota-bar",
+  "displayName": "Codex 额度状态栏",
+  "description": "在 VS Code 右下角直接显示 Codex 各额度窗口的已用比例和本地重置时间。",
+  "version": "0.3.3",
+  "publisher": "MoYi",
+  "author": "MoYiJiangNan",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Dongyifengs/Codex-Usage-dashboard.git" },
+  "homepage": "https://github.com/Dongyifengs/Codex-Usage-dashboard#readme",
+  "bugs": { "url": "https://github.com/Dongyifengs/Codex-Usage-dashboard/issues" },
+  "icon": "icons/marketplace.png",
+  "galleryBanner": { "color": "#181631", "theme": "dark" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "files": ["extension.js", "app-server.js", "quota.js", "timeline.js", "icons/marketplace.png", "screenshots/*.png", "README.md", "LICENSE"],
+  "contributes": {
+    "commands": [
+      { "command": "codexQuotaBar.refresh", "title": "刷新额度", "category": "Codex 额度状态栏" },
+      { "command": "codexQuotaBar.settings", "title": "设置", "category": "Codex 额度状态栏" },
+      { "command": "codexQuotaBar.selectWeekdays", "title": "选择显示星期", "category": "Codex 额度状态栏" },
+      { "command": "codexQuotaBar.details", "title": "查看完整额度数据", "category": "Codex 额度状态栏" }
+    ],
+    "configuration": {
+      "title": "Codex 额度状态栏",
+      "properties": {
+        "codexQuotaBar.refreshIntervalSeconds": {
+          "type": "integer", "default": 120, "minimum": 10, "maximum": 86400,
+          "scope": "application", "order": 2,
+          "description": "自动刷新间隔（秒）。到达额度重置时间会提前查询。"
+        },
+        "codexQuotaBar.failureGraceSeconds": {
+          "type": "integer", "default": 300, "minimum": 0, "maximum": 86400,
+          "scope": "application", "order": 3,
+          "description": "容错时间（秒）。从首次刷新失败起，保留上次额度并标记为缓存。设为 0 会在失败时立即隐藏旧数据。"
+        },
+        "codexQuotaBar.weeklyVisibleDays": {
+          "type": "object", "scope": "application", "order": 1,
+          "description": "勾选周额度条上要显示的星期。选中的日期等距排列，周末标红。",
+          "additionalProperties": false,
+          "properties": {
+            "周一": { "type": "boolean" },
+            "周二": { "type": "boolean" },
+            "周三": { "type": "boolean" },
+            "周四": { "type": "boolean" },
+            "周五": { "type": "boolean" },
+            "周六": { "type": "boolean" },
+            "周日": { "type": "boolean" }
+          },
+          "default": { "周一": true, "周二": true, "周三": true, "周四": true, "周五": true, "周六": true, "周日": true }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "npx --yes --package=@vscode/vsce@4.1.1 -- vsce package --no-dependencies --githubBranch main"
+  }
+}
